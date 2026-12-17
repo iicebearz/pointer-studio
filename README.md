@@ -14,16 +14,16 @@ Aplikasi Android untuk mengganti ikon pointer mouse.
 
 ## Fitur
 
-- **23 tipe pointer** (`PointerIcon.TYPE_*`, 22 bergambar + `TYPE_NULL`) dalam satu Dashboard, diedit **satu per satu per TYPE** (tanpa apply-all, tanpa salin antar-TYPE, tanpa apply pack).
-- **12 preset bentuk bawaan** (Arrow, Ring, Blob, Solid Triangle, Chevron, Diamond, Flat Point, Flat Open, Glove, Neutral, Smile, Sleepy) dengan 3 varian warna (Charcoal, Cream, Taupe) + favorit.
-- **22 preset AOSP** (Apache-2.0, SVG asli dari AOSP `frameworks/base/libs/hwui/tests/common/cursors_scalable`) dengan **warna asli tanpa recolor**, ditambahkan di samping 12 preset bawaan. Memilih preset AOSP langsung memakai hotspot dari metadata aslinya.
-- **Editor per TYPE:** hotspot yang bisa diseret, upload gambar PNG/WebP/SVG (sisi terpanjang ≤ 256 px), override Size / Opacity / Rotation (ikut default global atau nilai sendiri), Auto-tema Material You (khusus preset bawaan, Android 12+).
-- **Default global:** Size, Opacity, Rotation, Sensitivity, DPI ekuivalen, Acceleration, Auto-tema; tombol reset global ringkas dan reset ikon per TYPE.
-- **Canvas interaktif:** pratinjau pointer, ganti latar (`◐`: Dark grid, Light grid, Blank, Paper) dengan transisi warna halus, dan **Cursor Tester** (`☰`) berisi 14 tipe dalam popup kartu ringkas 2 kolom yang bisa di-scroll.
-- **Animasi:** transisi warna latar Canvas, elastic overscroll pada semua area scroll (Dashboard, Editor, Dev, popup Cursor Tester), dan particle burst halus pada tombol/slider terpilih. Semua animasi menghormati pengaturan *Remove animations* / Animator duration scale = 0.
-- **4 bahasa:** English (US) sebagai default, Bahasa Indonesia, Русский, 简体中文. Pilihan bahasa tersimpan di DataStore dan diterapkan lewat AppCompat per-app locale.
-- **Halaman Dev:** cek update Release/Debug dari GitHub, pilihan bahasa, dan tautan sosial. Kredit aset tidak ditampilkan di halaman Dev; lisensi pihak ketiga disertakan di `docs/licenses/` dan `app/src/main/assets/licenses/`.
-- **Pembaruan app:** cek rilis GitHub; unduhan membuka browser (instal in-app dan cek signature belum ada).
+- 23 tipe pointer (edit per TYPE)
+- 12 preset bentuk bawaan + 22 preset AOSP
+- Editor hotspot & upload gambar
+- Size, Opacity, Rotation, Auto-tema
+- Default global & reset
+- Canvas interaktif + Cursor Tester
+- Animasi (reduced motion aware)
+- 4 bahasa
+- Halaman Dev (update, bahasa, sosial)
+- Cek pembaruan app
 
 ---
 
@@ -55,21 +55,19 @@ Aplikasi Android untuk mengganti ikon pointer mouse.
 | Root | pemanggilan `su` langsung via `ProcessBuilder` (`settings put system pointer_speed`) |
 | Build | Gradle 8.9, AGP 8.7.3, JDK 17 bytecode (build dengan JDK 21), `cargo-ndk` + Android NDK |
 | Font | Instrument Serif & DM Sans (dibundel, SIL OFL) |
-| Aset preset AOSP | 22 SVG + `NOTICE` (Apache-2.0) di `core-rust/assets/presets/aosp/` |
 
 Struktur repo:
 
 ```
 pointer-studio/
-├── app/                          # Kotlin, Compose, Room, DataStore, ContentProvider, hook LSPosed
-│   ├── src/main/assets/licenses/ # NOTICE AOSP Cursors (Apache-2.0)
-│   ├── src/main/res/values*/     # strings: en (default), in, ru, zh-rCN
-│   └── src/main/resources/META-INF/xposed/  # java_init.list, module.prop, scope.list
-├── core-rust/                    # render, AOSP presets, hotspot, speed, validasi upload
-│   ├── assets/presets/aosp/      # 22 SVG + NOTICE
-│   └── tests/core.rs             # 13 tes
-├── docs/                         # status, arsitektur, UI/UX, audit ROM, lisensi
-├── .github/workflows/build.yml   # CI build debug/release
+├── app/                          
+│   ├── src/main/assets/licenses/ 
+│   ├── src/main/res/values*/     
+│   └── src/main/resources/META-INF/xposed/  
+├── core-rust/                    
+│   ├── assets/presets/aosp/
+│   └── tests/core.rs
+├── .github/workflows/build.yml
 └── README.md
 ```
 
@@ -84,11 +82,11 @@ rustup target add aarch64-linux-android armeabi-v7a-linux-androideabi x86_64-lin
 cargo install cargo-ndk
 
 # set JAVA_HOME, ANDROID_HOME, ANDROID_NDK_HOME bila perlu
-./gradlew :app:assembleDebug          # membangun .so Rust lalu APK debug
-./gradlew :app:assembleDebug -PskipRust   # lewati Rust bila .so sudah ada
+./gradlew :app:assembleDebug
+./gradlew :app:assembleDebug -PskipRust
 
-cd core-rust && cargo test            # 13 tes Rust
-cargo run --example sheet -- sheet.png    # lembar kontak 12 preset bawaan
+cd core-rust && cargo test
+cargo run --example sheet -- sheet.png
 ```
 
 APK debug: `app/build/outputs/apk/debug/app-debug.apk`.
