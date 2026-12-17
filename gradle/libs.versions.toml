@@ -1,0 +1,43 @@
+# Versi dipilih dari pengetahuan penyusun (kombinasi yang saling cocok), BELUM dicek ke versi stabil terbaru.
+# Agent CLI: periksa dan naikkan saat build pertama (AGENTS.md bagian 4.5).
+[versions]
+agp = "8.7.3"
+kotlin = "2.1.0"
+ksp = "2.1.0-1.0.29"
+composeBom = "2024.12.01"
+activityCompose = "1.9.3"
+appcompat = "1.6.1"
+lifecycle = "2.8.7"
+room = "2.6.1"
+datastore = "1.1.1"
+coroutines = "1.9.0"
+libxposed = "102.0.0"
+junit = "4.13.2"
+testExt = "1.2.1"
+testRunner = "1.6.2"
+
+[libraries]
+compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
+compose-ui = { module = "androidx.compose.ui:ui" }
+compose-foundation = { module = "androidx.compose.foundation:foundation" }
+compose-material3 = { module = "androidx.compose.material3:material3" }
+activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
+appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
+lifecycle-viewmodel-compose = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "lifecycle" }
+lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle" }
+room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
+room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
+room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
+datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastore" }
+coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
+libxposed-api = { module = "io.github.libxposed:api", version.ref = "libxposed" }
+junit = { module = "junit:junit", version.ref = "junit" }
+test-ext = { module = "androidx.test.ext:junit", version.ref = "testExt" }
+test-runner = { module = "androidx.test:runner", version.ref = "testRunner" }
+room-testing = { module = "androidx.room:room-testing", version.ref = "room" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }

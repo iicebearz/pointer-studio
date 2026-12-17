@@ -1,0 +1,13 @@
+*.iml
+.gradle/
+build/
+local.properties
+.idea/
+app/src/main/jniLibs/
+core-rust/target/
+app/schemas/.tmp
+
+# excluded from repo
+docs/
+AGENTS.md
+.kotlin/

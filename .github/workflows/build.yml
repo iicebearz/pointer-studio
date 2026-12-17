@@ -1,0 +1,35 @@
+name: build
+on:
+  push: { branches: [main], tags: ["v*"] }
+  pull_request:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: android-actions/setup-android@v3
+      - name: NDK
+        run: sdkmanager "ndk;27.2.12479018"   # [uji] versi NDK
+      - uses: dtolnay/rust-toolchain@stable
+        with: { targets: "aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android" }
+      - run: cargo install cargo-ndk
+      - run: cargo test
+        working-directory: core-rust
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.9" }
+        env: { ANDROID_NDK_HOME: /usr/local/lib/android/sdk/ndk/27.2.12479018 }
+      - name: Debug
+        run: gradle :app:assembleDebug
+        env: { ANDROID_NDK_HOME: /usr/local/lib/android/sdk/ndk/27.2.12479018 }
+      - name: Nama APK
+        run: |
+          V=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts); C=$(grep -oP 'versionCode = \K\d+' app/build.gradle.kts)
+          mkdir -p dist && cp app/build/outputs/apk/debug/app-debug.apk "dist/pointer-studio-$V-$C.apk"
+      - uses: actions/upload-artifact@v4
+        with: { name: pointer-studio-debug, path: dist/*.apk }
+      - name: Release (tag)
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: gradle :app:assembleRelease   # tanpa keystore, APK rilis tidak bertanda; isi signingConfig lewat secrets sebelum dirilis
+        env: { ANDROID_NDK_HOME: /usr/local/lib/android/sdk/ndk/27.2.12479018 }

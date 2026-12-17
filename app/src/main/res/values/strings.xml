@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_description">Change the mouse pointer icons system-wide (requires root and LSPosed).</string>
+
+    <!-- Shared -->
+    <string name="tab_dashboard">Dashboard</string>
+    <string name="tab_dev">Dev</string>
+    <string name="close">Close</string>
+    <string name="cancel">Cancel</string>
+    <string name="restore">Restore</string>
+    <string name="clear">Clear</string>
+
+    <!-- Canvas & tester -->
+    <string name="bg_grid_dark">Dark grid</string>
+    <string name="bg_grid_light">Light grid</string>
+    <string name="bg_blank">Blank</string>
+    <string name="bg_paper">Paper</string>
+    <string name="canvas_bg_toast">Background: %1$s</string>
+    <string name="canvas_change_bg">Change Canvas background</string>
+    <string name="canvas_cursor_test">Cursor tester</string>
+    <string name="state_open">open</string>
+    <string name="state_closed">closed</string>
+    <string name="canvas_inspector">%1$s · %2$s %3$d · X:%4$d Y:%5$d</string>
+    <string name="tester_close">✕ Close</string>
+    <string name="canvas_hint_move">Move or touch the Canvas</string>
+    <string name="tester_hold_drag">Hold &amp; drag</string>
+    <string name="tester_type_here">Type here</string>
+    <string name="tester_text_a11y">Test text</string>
+    <string name="tester_sample_word">Pointer</string>
+    <string name="tester_orientation_toggle">upright | mixed</string>
+    <string name="tester_help_reply">This is help</string>
+    <string name="tester_object_count">Object · %1$dx</string>
+    <string name="tester_drop_area">Drop area</string>
+    <string name="tester_processing">Processing…</string>
+    <string name="tester_resize_dims">%1$d × %2$d dp</string>
+
+    <!-- Pointer groups, types, presets -->
+    <string name="group_basic">Basic</string>
+    <string name="group_actions">Actions</string>
+    <string name="group_text">Text</string>
+    <string name="group_resize">Resize</string>
+    <string name="group_other">Other</string>
+    <string name="type_arrow">Arrow</string>
+    <string name="type_null">Null</string>
+    <string name="type_hand">Hand</string>
+    <string name="type_grab">Grab</string>
+    <string name="type_grabbing">Grabbing</string>
+    <string name="type_alias">Alias</string>
+    <string name="type_copy">Copy</string>
+    <string name="type_no_drop">No drop</string>
+    <string name="type_context_menu">Context menu</string>
+    <string name="type_help">Help</string>
+    <string name="type_text">Text</string>
+    <string name="type_vertical_text">Vertical text</string>
+    <string name="type_handwriting">Handwriting</string>
+    <string name="type_cell">Cell</string>
+    <string name="type_crosshair">Crosshair</string>
+    <string name="type_horizontal">Horizontal</string>
+    <string name="type_vertical">Vertical</string>
+    <string name="type_diagonal_ne_sw">Diagonal ↗↙</string>
+    <string name="type_diagonal_nw_se">Diagonal ↖↘</string>
+    <string name="type_all_scroll">All scroll</string>
+    <string name="type_wait">Wait</string>
+    <string name="type_zoom_in">Zoom in</string>
+    <string name="type_zoom_out">Zoom out</string>
+    <string name="tester_grab_hand">Grab hand</string>
+    <string name="tester_drop">Drop</string>
+    <string name="tester_resize">Resize</string>
+    <string name="preset_arrow">Taupe Arrow</string>
+    <string name="preset_ring">Ring</string>
+    <string name="preset_blob">Blob</string>
+    <string name="preset_tri">Solid Triangle</string>
+    <string name="preset_chev">Chevron</string>
+    <string name="preset_dia">Diamond</string>
+    <string name="preset_point">Flat Point</string>
+    <string name="preset_open">Flat Open</string>
+    <string name="preset_glove">Glove</string>
+    <string name="preset_neutral">Neutral</string>
+    <string name="preset_smile">Smile</string>
+    <string name="preset_sleepy">Sleepy</string>
+    <string name="color_charcoal">Charcoal</string>
+    <string name="color_cream">Cream</string>
+    <string name="color_taupe">Taupe</string>
+    <string name="favorite">Favorite</string>
+    <string name="preset_desc">Preset %1$s</string>
+    <string name="preset_aosp">AOSP</string>
+    <string name="preset_aosp_desc">AOSP preset %1$s</string>
+
+    <!-- Dashboard -->
+    <string name="scope_system">Scope: system-wide</string>
+    <string name="scope_preview">Scope: preview only</string>
+    <string name="module_checking_title">Checking…</string>
+    <string name="module_checking_sub">Checking root and module.</string>
+    <string name="module_no_root_title">Root not detected</string>
+    <string name="module_no_root_sub">The module can’t load. Root and LSPosed are required.</string>
+    <string name="module_not_connected_title">Not connected</string>
+    <string name="module_not_connected_sub">The system hook hasn’t reported yet. Enable the module in LSPosed, check the System scope, and reboot. Requires LSPosed with API 102.</string>
+    <string name="module_no_hook_sub">The module is active, but no compatible hook was found: %1$s</string>
+    <string name="module_connected_title">Connected</string>
+    <string name="module_connected_sub">Hook %1$s · %2$s · SDK %3$d</string>
+    <string name="tile_edit_desc">Edit %1$s</string>
+    <string name="state_custom">Custom</string>
+    <string name="state_default">Default</string>
+    <string name="default_arrow_note">Default = Arrow. Both use int 1000 and are identical.</string>
+    <string name="global_defaults">Global defaults</string>
+    <string name="reset_global">Reset global defaults</string>
+    <string name="apply">Apply</string>
+    <string name="apply_disabled">Apply is off: the module isn’t active.</string>
+    <string name="no_changes">No changes yet.</string>
+    <string name="changed_types">Changed TYPEs: %1$d.</string>
+    <string name="restore_system">Restore system pointers…</string>
+    <string name="restore_dialog_title">Restore system pointers?</string>
+    <string name="restore_dialog_text">This deletes every per-TYPE configuration. It can’t be undone.</string>
+    <string name="grabber_desc">Hide or show the Canvas</string>
+    <string name="canvas_hidden_state">Canvas hidden</string>
+    <string name="canvas_visible_state">Canvas visible</string>
+    <string name="lsposed_shortcut">LSPosed ↗</string>
+    <string name="lsposed_toast">Open LSPosed, enable the module, check the System (system) scope, then reboot.</string>
+    <string name="canvas_defaults_group">Canvas · Icon defaults</string>
+    <string name="size">Size</string>
+    <string name="opacity">Opacity</string>
+    <string name="rotation">Rotation</string>
+    <string name="speed_global">Global speed</string>
+    <string name="sensitivity">Sensitivity</string>
+    <string name="dpi_equiv">Equivalent DPI</string>
+    <string name="dpi_note">A mouse’s physical DPI can’t be changed in software. This is the equivalent mapped to Android’s pointer speed.</string>
+    <string name="appearance_advanced">Appearance &amp; advanced</string>
+    <string name="acceleration">Acceleration</string>
+    <string name="level">Level</string>
+    <string name="accel_note">Only adjusts pointer speed. The system acceleration curve isn’t replaced.</string>
+    <string name="auto_theme">Auto theme (presets only)</string>
+    <string name="auto_theme_requires">Auto theme needs Android 12 or later.</string>
+
+    <!-- Toasts -->
+    <string name="toast_reset_type">Reset %1$s to system default · other TYPEs unchanged</string>
+    <string name="toast_format_invalid">File must be PNG, WebP, or SVG</string>
+    <string name="toast_image_unreadable">Couldn’t read the image</string>
+    <string name="toast_upload_used">Uploaded image is now used for %1$s</string>
+    <string name="toast_too_large">Longest side must be 256 px or less</string>
+    <string name="toast_defaults_reset">Defaults reset · Size 48 dp · Sensitivity 0 · DPI 1600</string>
+    <string name="toast_all_restored">All TYPE configurations deleted</string>
+    <string name="toast_canvas_hidden">Canvas hidden; pointer preview won’t show</string>
+    <string name="toast_speed_ok">pointer_speed=%1$d</string>
+    <string name="toast_speed_fail">failed to set pointer_speed: %1$s</string>
+    <string name="toast_icons_sent">%1$d icons sent to the module — waiting for hook confirmation</string>
+    <string name="toast_settings_sent">Settings sent</string>
+    <string name="toast_partial_fail">Partially failed: %1$s</string>
+
+    <!-- Editor -->
+    <string name="hide_pointer">Hide pointer</string>
+    <string name="hotspot_editor_desc">Hotspot editor; drag to move</string>
+    <string name="hotspot_label">Hotspot %1$s , %2$s · initial design point [untested]</string>
+    <string name="image_source">Image source</string>
+    <string name="system_default">System default</string>
+    <string name="upload">Upload</string>
+    <string name="uploaded_image">Uploaded image</string>
+    <string name="aosp_presets">AOSP presets</string>
+    <string name="follow_auto_theme">Follow auto theme</string>
+    <string name="rotate_left">Rotate left</string>
+    <string name="rotate_right">Rotate right</string>
+    <string name="reset_icon">Reset this icon</string>
+    <string name="follow_default">Follow default</string>
+
+    <!-- Dev -->
+    <string name="section_update">Update</string>
+    <string name="update_title">↻ App updates</string>
+    <string name="version_installed">Installed version: %1$s (%2$d)</string>
+    <string name="channel_release">Release</string>
+    <string name="channel_debug">Debug</string>
+    <string name="check_update">Check for updates now</string>
+    <string name="section_social">Social</string>
+    <string name="section_language">Language</string>
+    <string name="language_en">English (US)</string>
+    <string name="language_id">Bahasa Indonesia</string>
+    <string name="language_ru">Русский</string>
+    <string name="language_zh">简体中文</string>
+    <string name="link_telegram_group">Telegram group · maincloudch</string>
+    <string name="update_debug_warning">Debug builds are unstable, use a different signature, and lose Room data when you switch channels.</string>
+    <string name="update_checking">Checking…</string>
+    <string name="update_up_to_date">Up to date (%1$s).</string>
+    <string name="update_latest">Latest release: %1$s</string>
+    <string name="update_reboot_note">Installing an update disconnects the LSPosed module until you reboot.</string>
+    <string name="update_download">Download %1$s (%2$s MB)</string>
+    <string name="update_no_connection">No connection.</string>
+    <string name="update_rate_limited">GitHub rate limit hit (403). Try again later.</string>
+    <string name="update_http">GitHub returned %1$d. %2$s</string>
+    <string name="update_http_404">The repository or release doesn’t exist yet.</string>
+    <string name="update_parse_fail">Couldn’t parse GitHub’s response.</string>
+</resources>
