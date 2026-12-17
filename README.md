@@ -1,6 +1,15 @@
 # Pointer Studio
 
-Aplikasi Android untuk mengganti ikon pointer mouse di **seluruh sistem** (gambar sendiri atau preset), lengkap dengan ukuran, opacity, rotasi, hotspot, kecepatan pointer, dan tema otomatis. Dibangun dengan **Kotlin + Jetpack Compose**, core render/logika dalam **Rust via JNI**, dan modul **LSPosed (libxposed API 102)**.
+Aplikasi Android untuk mengganti ikon pointer mouse.
+
+![Mockup preview halaman depan Pointer Studio](preview/dashboard.png)
+
+*Mockup preview halaman depan (bukan screenshot perangkat).*
+
+## Download APK (debug)
+
+[**pointer-studio-0.1.0-100-debug.apk**](apk/pointer-studio-0.1.0-100-debug.apk) — build debug `0.1.0` (versionCode `100`), belum diuji di perangkat.
+
 ---
 
 ## Fitur
